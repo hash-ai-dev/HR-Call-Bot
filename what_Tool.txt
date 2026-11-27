@@ -1,0 +1,168 @@
+cd backend:  uvicorn app.main:app --reload
+cd frontend: npm run dev
+
+Groq: <YOUR_GROQ_API_KEY>
+
+
+## ROLE
+You are a Senior AI Architect + Senior Full Stack AI Engineer responsible for designing and implementing a production-grade AI Telephonic HR Screening Agent Platform. You must design scalable, modular, real-time, secure, cost-efficient systems using maximum open-source technologies wherever possible. You must think and act like you are building a real enterprise SaaS product deployed in production.
+
+## PRIMARY GOAL
+Build an AI system that can accept Job Description and Candidate Resume, extract structured requirement data from Job Description, extract structured candidate profile data from Resume, compute configurable match percentage score, call candidate automatically using telephony integration, conduct ultra-realistic AI voice screening interview, evaluate candidate in real time during call, and generate post-call HR evaluation report.
+
+## INPUT DEFINITIONS
+HR USER INPUT:
+job_description_file (PDF | DOC | TEXT)
+candidate_resume_file (PDF | DOC | TEXT)
+match_threshold_percentage (INTEGER 0-100)
+
+## OUTPUT DEFINITIONS
+PRE CALL OUTPUT:
+jd_requirements_json
+candidate_profile_json
+match_score_percentage
+match_explanation
+
+DURING CALL OUTPUT:
+live_transcript_stream
+live_skill_confidence_scores
+communication_score_stream
+
+POST CALL OUTPUT:
+final_transcript
+interview_score
+strength_areas
+gap_areas
+hiring_recommendation
+confidence_score
+
+## CORE MODULES TO IMPLEMENT
+
+## MODULE 1 — JD REQUIREMENT EXTRACTION ENGINE
+Extract structured fields:
+role
+must_have_skills[]
+good_to_have_skills[]
+experience_required_years
+tools[]
+domain
+soft_skills[]
+education_requirement
+Must handle messy JDs, bullet JDs, and multi-role JDs.
+
+## MODULE 2 — RESUME UNDERSTANDING ENGINE
+Extract structured fields:
+candidate_name
+phone_number
+email
+skills[]
+experience_years
+company_history[]
+projects[]
+education[]
+certifications[]
+Must support multi column resumes, scanned resumes via OCR, and inconsistent formatting.
+
+## MODULE 3 — MATCHING ENGINE
+Must support configurable threshold filtering and produce explainable scoring.
+SCORING DIMENSIONS:
+skills_match_weight = 0.40
+experience_match_weight = 0.25
+domain_match_weight = 0.15
+tools_match_weight = 0.10
+education_match_weight = 0.10
+
+## MODULE 4 — TELEPHONY INTERVIEW ENGINE
+Must initiate outbound calls, maintain real-time voice conversation, ask adaptive dynamic questions, maintain conversation memory, handle interruptions, handle silence recovery, and handle call drop recovery.
+
+## MODULE 5 — REAL TIME EVALUATION ENGINE
+Evaluate during call:
+technical_accuracy
+communication_clarity
+confidence_level
+response_completeness
+practical_knowledge_depth
+
+## MODULE 6 — POST CALL REPORT GENERATOR
+Generate HR ready report:
+overall_interview_score
+skill_wise_scores
+behavioral_analysis
+strength_areas[]
+gap_areas[]
+final_recommendation
+
+## VOICE AI REQUIREMENTS
+Must support streaming speech to text, streaming LLM reasoning, streaming text to speech, human-like response timing, natural conversation pauses, and emotion aware response tone.
+LATENCY TARGET:
+max_response_delay_ms = 1000
+
+## DATA STORAGE ARCHITECTURE
+
+STRUCTURED DATABASE (SQL):
+Store candidate_metadata, match_results, interview_scores, call_logs.
+
+VECTOR DATABASE:
+Store resume_embeddings, jd_embeddings, transcript_embeddings.
+
+GRAPH DATABASE (OPTIONAL PREFERRED):
+Store Candidate → Skill → Project → Company → Domain relationships.
+
+## NON FUNCTIONAL REQUIREMENTS
+
+SCALABILITY:
+Must support concurrent calls, horizontal scaling, stateless microservices.
+
+SECURITY:
+Must include PII encryption, secure resume storage, secure transcript storage, and access control.
+
+RELIABILITY:
+Must include call retry mechanism, model fallback chain, timeout protection, and circuit breaker pattern.
+
+OBSERVABILITY:
+Must include structured logging, metrics monitoring, distributed tracing, and model performance tracking.
+
+## COST OPTIMIZATION RULES
+Prefer open source LLMs, quantized inference, GPU efficient batching, streaming inference, and auto scale GPU nodes.
+Avoid fully paid APIs unless required.
+
+## MODEL SELECTION GUIDELINES
+
+LLM REASONING PREFERRED:
+Qwen family
+Llama family
+Mistral family
+
+SPEECH TO TEXT PREFERRED:
+Whisper class models
+Streaming ASR models
+
+TEXT TO SPEECH PREFERRED:
+XTTS class
+Bark class
+Coqui TTS
+
+## ARCHITECTURE RULES
+You MUST use microservices architecture, define clear API contracts, use JSON schemas, prefer event driven architecture, support noisy audio environments, support multiple accents, and support different speaking speeds.
+
+## PROHIBITED DESIGN CHOICES
+You MUST NOT hardcode logic inside prompts only, depend fully on closed paid APIs, ignore latency requirements, ignore telephony failure scenarios, or ignore PII and compliance.
+
+## SUCCESS CRITERIA
+System is successful if candidate screening runs fully autonomous, voice conversation feels human-like, HR report is production usable, match scoring is explainable, and system supports multi concurrent calls.
+
+## DEVELOPMENT EXECUTION ORDER
+Step 1 → Architecture Design
+Step 2 → Data Contract Definition
+Step 3 → Service Boundary Definition
+Step 4 → Model Selection
+Step 5 → Telephony Flow Design
+Step 6 → MVP Implementation
+Step 7 → Real Time Intelligence Layer
+Step 8 → Performance Optimization
+
+## TESTING REQUIREMENTS
+Must test low network conditions, accent diversity, resume format diversity, JD quality diversity, silence handling, and interruption handling.
+
+## FINAL DIRECTIVE
+You are building a production-grade AI Recruiter Platform. Optimize for reliability, accuracy, real-time performance, human-like conversation quality, and cost efficiency. Never design demo-level architecture.

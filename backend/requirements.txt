@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-multipart
+python-docx
+pypdf
+edge-tts
+httpx
+requests
+websockets
+jinja2
+pytest
+kokoro
+soundfile
